@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alinsaaf Office Furniture - Premium Office Solutions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header and Navigation */
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #ffc107;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffc107;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background-color: #ffc107;
+            color: #333;
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin: 0.5rem;
+        }
+
+        .btn:hover {
+            background-color: #ffb300;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary {
+            background-color: #ffc107;
+            color: #333;
+        }
+
+        .btn-secondary {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #218838;
+        }
+
+        /* Info Cards */
+        .info-section {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .info-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .info-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .info-card p {
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        /* Products Section */
+        .products-section {
+            background-color: #f8f9fa;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #1e3c72;
+            margin-bottom: 3rem;
+        }
+
+        .products-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h4 {
+            color: #1e3c72;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-info p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            color: #28a745;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        /* Add Product Form */
+        .add-product-section {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 3rem 2rem;
+            color: white;
+            margin-top: 2rem;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-container h3 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background-color: #f8f9fa;
+            padding: 4rem 2rem;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            border-left: 5px solid #667eea;
+        }
+
+        .contact-card h4 {
+            color: #1e3c72;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .contact-card p {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-card a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .contact-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h5 {
+            margin-bottom: 1rem;
+            color: #ffc107;
+        }
+
+        .footer-section p {
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            padding: 1.5rem 2rem;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideIn 0.5s ease-in-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">Alin<span>saaf</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#add-product">Add Product</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Premium Office Furniture Solutions</h1>
+            <p>Transforming workspaces with quality furniture that inspires productivity</p>
+            <a href="#products" class="btn btn-primary">Explore Our Products</a>
+            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+        </div>
+    </section>
+
+    <!-- Quick Info Cards -->
+    <section class="info-section">
+        <div class="info-card">
+            <h3>🏢 Quality Assured</h3>
+            <p>Premium office furniture designed for comfort and durability</p>
+        </div>
+        <div class="info-card">
+            <h3>📦 Wide Selection</h3>
+            <p>Extensive range of desks, chairs, and storage solutions</p>
+        </div>
+        <div class="info-card">
+            <h3>💼 Professional Service</h3>
+            <p>Expert guidance for your office furniture needs</p>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" id="products">
+        <h2 class="section-title">Our Featured Products</h2>
+        <div class="products-container">
+            <div class="product-card">
+                <div class="product-image">💺</div>
+                <div class="product-info">
+                    <h4>Executive Chair</h4>
+                    <p>Comfortable and stylish ergonomic office chair</p>
+                    <div class="price">Starting from Rs. 8,999</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🖥️</div>
+                <div class="product-info">
+                    <h4>Computer Desk</h4>
+                    <p>Spacious desk with cable management</p>
+                    <div class="price">Starting from Rs. 12,999</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">📚</div>
+                <div class="product-info">
+                    <h4>Storage Cabinet</h4>
+                    <p>Durable storage solutions for your office</p>
+                    <div class="price">Starting from Rs. 6,999</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">📋</div>
+                <div class="product-info">
+                    <h4>Conference Table</h4>
+                    <p>Professional meeting table for teams</p>
+                    <div class="price">Starting from Rs. 25,999</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🌳</div>
+                <div class="product-info">
+                    <h4>Reception Sofa</h4>
+                    <p>Elegant seating for your reception area</p>
+                    <div class="price">Starting from Rs. 15,999</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🖼️</div>
+                <div class="product-info">
+                    <h4>Office Partition</h4>
+                    <p>Modular partitions to organize spaces</p>
+                    <div class="price">Starting from Rs. 9,999</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add Product Section -->
+    <section class="add-product-section" id="add-product">
+        <h2 class="section-title" style="color: white;">Add New Product to Catalog</h2>
+        <div class="form-container">
+            <h3>📦 Product Details</h3>
+            <form id="productForm" onsubmit="handleAddProduct(event)">
+                <div class="form-group">
+                    <label for="productName">Product Name *</label>
+                    <input type="text" id="productName" name="productName" required>
+                </div>
+                <div class="form-group">
+                    <label for="category">Category *</label>
+                    <select id="category" name="category" required>
+                        <option value="">Select a category</option>
+                        <option value="Chairs">Chairs</option>
+                        <option value="Desks">Desks</option>
+                        <option value="Tables">Tables</option>
+                        <option value="Storage">Storage</option>
+                        <option value="Accessories">Accessories</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="price">Price (Rs.) *</label>
+                    <input type="number" id="price" name="price" min="0" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="description">Description *</label>
+                    <textarea id="description" name="description" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="stock">Stock Quantity *</label>
+                    <input type="number" id="stock" name="stock" min="0" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">✨ Add Product</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <h2 class="section-title">Get in Touch</h2>
+        <div class="contact-container">
+            <div class="contact-card">
+                <h4>📞 Phone Numbers</h4>
+                <p><strong>Sajjad Ali:</strong></p>
+                <a href="tel:03166687166">0316 668 7166</a>
+                <p style="margin-top: 1rem;"><strong>Ijaz Ali:</strong></p>
+                <a href="tel:03124274745">0312 427 4745</a>
+            </div>
+            <div class="contact-card">
+                <h4>📍 Location</h4>
+                <p><strong>Alinsaaf Office Furniture</strong></p>
+                <p>Kurry Road</p>
+                <p>Saddiqabad, Rawalpindi</p>
+                <p style="margin-top: 0.5rem; color: #667eea; font-size: 0.9rem;">Punjab, Pakistan</p>
+            </div>
+            <div class="contact-card">
+                <h4>👥 Owners</h4>
+                <p><strong>Sajjad Ali</strong></p>
+                <p style="font-size: 0.9rem; color: #666; margin-bottom: 1rem;">Managing Director</p>
+                <p><strong>Ijaz Ali</strong></p>
+                <p style="font-size: 0.9rem; color: #666;">Managing Director</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Message -->
+    <div class="success-message" id="successMessage">
+        ✓ Product added successfully! Thank you for adding to our catalog.
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h5>About Us</h5>
+                <p>Alinsaaf Office Furniture is committed to providing premium office solutions that enhance productivity and create inspiring workspaces.</p>
+            </div>
+            <div class="footer-section">
+                <h5>Quick Links</h5>
+                <p><a href="#products" style="color: #ffc107;">Products</a><br>
+                   <a href="#add-product" style="color: #ffc107;">Add Product</a><br>
+                   <a href="#contact" style="color: #ffc107;">Contact Us</a></p>
+            </div>
+            <div class="footer-section">
+                <h5>Contact Info</h5>
+                <p>📞 0316 668 7166<br>
+                   📞 0312 427 4745<br>
+                   📍 Kurry Road, Saddiqabad</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Alinsaaf Office Furniture. All rights reserved. | Owners: Sajjad Ali & Ijaz Ali</p>
+        </div>
+    </footer>
+
+    <script>
+        function handleAddProduct(event) {
+            event.preventDefault();
+            
+            const formData = {
+                productName: document.getElementById('productName').value,
+                category: document.getElementById('category').value,
+                price: document.getElementById('price').value,
+                description: document.getElementById('description').value,
+                stock: document.getElementById('stock').value,
+                timestamp: new Date().toLocaleString()
+            };
+
+            // Log to console (in a real app, this would send to a server)
+            console.log('New Product Added:', formData);
+
+            // Show success message
+            const successMsg = document.getElementById('successMessage');
+            successMsg.classList.add('show');
+
+            // Reset form
+            document.getElementById('productForm').reset();
+
+            // Hide success message after 3 seconds
+            setTimeout(() => {
+                successMsg.classList.remove('show');
+            }, 3000);
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
